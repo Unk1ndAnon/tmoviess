@@ -732,28 +732,9 @@ export const DirectVideoPlayer: React.FC<DirectVideoPlayerProps> = ({
       video.src = streamUrl;
       attemptAutoplay();
     } else {
-      let cancelled = false;
-      fetch(streamUrl, { method: 'HEAD' })
-        .then((res) => {
-          if (cancelled) return;
-          if (!res.ok) {
-            triggerFailover(`HTTP ${res.status}`);
-          } else {
-            video.src = streamUrl;
-            video.load();
-            attemptAutoplay();
-          }
-        })
-        .catch(() => {
-          if (!cancelled) {
-            video.src = streamUrl;
-            video.load();
-            attemptAutoplay();
-          }
-        });
-      return () => {
-        cancelled = true;
-      };
+      video.src = streamUrl;
+      video.load();
+      attemptAutoplay();
     }
 
     return () => {
